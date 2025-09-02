@@ -15,4 +15,8 @@ class CoreProvinceDetailsModel extends Model
     ];
 
     public $timestamps = false;
+
+    protected $hidden = [
+        "province",
+    ];
 }
