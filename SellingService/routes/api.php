@@ -4,6 +4,8 @@ use App\Http\Controllers\v1\ProvinceDetailsController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
+use App\Http\Controllers\v1\SellingAnswersController;
+
 //controllers
 use App\Http\Controllers\v1\SellingQuestionsController;
 
@@ -21,6 +23,18 @@ Route::prefix("v1")->group(function(){
         Route::post("/newProvinces", [ProvinceDetailsController::class, "newProvinceDetails"]);
         Route::patch("/updateProvince", [ProvinceDetailsController::class, "updateRegionDetails"]);
         Route::delete("/deleteProvinces", [ProvinceDetailsController::class, "deleteProvinces"]);
-        Route::delete("/deleteCities", [ProvinceDetailsController::class, "deleteCities"]);
+        Route::delete("/-", [ProvinceDetailsController::class, "deleteCities"]);
+    });
+
+    Route::prefix("answers")->group(function(){
+        Route::get("getSellingData", [SellingAnswersController::class, "getSellingAnswers"]);
+        Route::post("insertSellingData", [SellingAnswersController::class, "insertSellingAnswers"]);
+        Route::patch("updateSellingData", [SellingAnswersController::class, "updateSellingAnswer"]);
+        Route::delete("deleteSellingData", [SellingAnswersController::class, "deleteSellingAnswer"]);
+
+        Route::get("insertWorkflowData", [SellingAnswersController::class, "workflowInsertSellingAnswer"]);
+        Route::get("deleteWorkflowData", [SellingAnswersController::class, "workflowDeleteSellingAnswer"]);
+        Route::get("insertEventData", [SellingAnswersController::class, "eventInsertSellingAnswer"]);
+        Route::get("deleteEventData", [SellingAnswersController::class, "eventDeleteSellingAnswer"]);
     });
 });
