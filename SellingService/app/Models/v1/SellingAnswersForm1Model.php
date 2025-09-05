@@ -9,6 +9,8 @@ use App\Models\v1\SellingAnswersForm3Model;
 use App\Models\v1\SellingAccessLogsModel;
 use App\Models\v1\SellingWorkFlowModel;
 use App\Models\v1\SellingEventsModel;
+use App\Models\v1\SellingDocsModel;
+use App\Models\v1\SellingPics;
 
 class SellingAnswersForm1Model extends Model
 {
@@ -52,4 +54,21 @@ class SellingAnswersForm1Model extends Model
         {
             return $this->hasMany(SellingWorkFlowModel::class, "tr_code", "tr_code");
         }
+
+    public function selling_access()
+        {
+            return $this->hasMany(SellingAccessLogsModel::class, "tr_code", "tr_code");
+        }
+
+    public function selling_pics()
+        {
+            return $this->hasMany(SellingPics::class, "tr_code", "tr_code");
+        }
+
+    public function selling_docs()
+        {
+            return $this->hasMany(SellingDocsModel::class, "tr_code", "tr_code");
+        }
+
+
 }

@@ -43,7 +43,7 @@ return new class extends Migration
                 ->references("tr_code")
                 ->on("selling_answers_form_1")
                 ->onDelete("no action")
-                ->onUpdate("no action");
+                ->onUpdate("cascade");
 
             $table->timestamps();
         });

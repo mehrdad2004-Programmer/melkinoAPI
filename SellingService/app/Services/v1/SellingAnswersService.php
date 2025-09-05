@@ -1,14 +1,16 @@
 <?php
-    namespace App\Services\v1;
+namespace App\Services\v1;
 
 use App\Models\v1\SellingAccessLogsModel;
 use App\Models\v1\SellingAnswersForm1Model;
-    use App\Models\v1\SellingAnswersForm2Model;
-    use App\Models\v1\SellingAnswersForm3Model;
-    use App\Models\v1\SellingWorkFlowModel;
-    use App\Models\v1\SellingEventsModel;
+use App\Models\v1\SellingAnswersForm2Model;
+use App\Models\v1\SellingAnswersForm3Model;
+use App\Models\v1\SellingDocsModel;
+use App\Models\v1\SellingWorkFlowModel;
+use App\Models\v1\SellingEventsModel;
+use App\Models\v1\SellingPics;
 
-    use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\DB;
 
     class SellingAnswersService{
 
@@ -72,7 +74,9 @@ use App\Models\v1\SellingAnswersForm1Model;
                             "selling_access" => function($query){
                                 $query->where("op_type", "!=", "delete");
                             },
-                            "selling_events"
+                            "selling_events",
+                            "selling_pics",
+                            "selling_docs"
                         ])->orderBy("id", "desc")->paginate($perpgage);
 
                         return array([
@@ -159,6 +163,7 @@ use App\Models\v1\SellingAnswersForm1Model;
 
         public function workflowInsertAnswers(array $info)
             {
+                //out of service, never been used
                 try
                     {
                         DB::beginTransaction();
@@ -271,6 +276,53 @@ use App\Models\v1\SellingAnswersForm1Model;
                 }
             catch(\Exception $e)
                 {
+                    return array([
+                        "err" => $e->getMessage() . " at line " . $e->getLine(),
+                        "statuscode" => 500
+                    ]);
+                }
+        }
+
+    public function sellingDocsAnswer(array $info)
+        {
+            try
+                {
+                    DB::beginTransaction();
+                    SellingDocsModel::create($info);
+                    SellingAccessLogsModel::create($info);
+                    DB::commit();
+
+                    return array([
+                        "msg" => "inserted",
+                        "statuscode" => 201
+                    ]);
+                }
+            catch(\Exception $e)
+                {
+                    DB::rollBack();
+                    return array([
+                        "err" => $e->getMessage() . " at line " . $e->getLine(),
+                        "statuscode" => 500
+                    ]);
+                }
+        }
+
+    public function sellingPicsAnswer(array $info)
+        {
+            try
+                {
+                    DB::beginTransaction();
+                    SellingPics::create($info);
+                    DB::commit();
+
+                    return array([
+                        "msg" => "inserted",
+                        "statuscode" => 201
+                    ]);
+                }
+            catch(\Exception $e)
+                {
+                    DB::rollBack();
                     return array([
                         "err" => $e->getMessage() . " at line " . $e->getLine(),
                         "statuscode" => 500

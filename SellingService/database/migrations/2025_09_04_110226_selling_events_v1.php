@@ -15,13 +15,13 @@ return new class extends Migration
             $table->id();
             $table->string("username");
             $table->string("tr_code");
-            
+
             //make tr_code as foreign key related to tr_code in selling_answers_form_1
             $table->foreign("tr_code")
                 ->references("tr_code")
                 ->on("selling_answers_form_1")
                 ->onDelete("no action")
-                ->onUpdate("no action");
+                ->onUpdate("cascade");
 
             $table->string("event");
             $table->string("date");
