@@ -32,9 +32,12 @@ Route::prefix("v1")->group(function(){
         Route::patch("updateSellingData", [SellingAnswersController::class, "updateSellingAnswer"]);
         Route::delete("deleteSellingData", [SellingAnswersController::class, "deleteSellingAnswer"]);
 
-        Route::get("insertWorkflowData", [SellingAnswersController::class, "workflowInsertSellingAnswer"]);
-        Route::get("deleteWorkflowData", [SellingAnswersController::class, "workflowDeleteSellingAnswer"]);
-        Route::get("insertEventData", [SellingAnswersController::class, "eventInsertSellingAnswer"]);
-        Route::get("deleteEventData", [SellingAnswersController::class, "eventDeleteSellingAnswer"]);
+        Route::post("insertWorkflowData", [SellingAnswersController::class, "workflowInsertSellingAnswer"]);
+        Route::delete("deleteWorkflowData", [SellingAnswersController::class, "workflowDeleteSellingAnswer"]);
+        Route::post("insertEventData", [SellingAnswersController::class, "eventInsertSellingAnswer"]);
+        Route::delete("deleteEventData", [SellingAnswersController::class, "eventDeleteSellingAnswer"]);
+
+        Route::post("sellingDocs", [SellingAnswersController::class, "sellingDocsUpload"]);
+        Route::post("sellingPics", [SellingAnswersController::class, "sellingPicsUpload"]);
     });
 });

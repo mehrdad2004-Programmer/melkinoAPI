@@ -12,10 +12,10 @@ class SellingAnswersForm3Model extends Model
     protected $fillable = [
         "reason",
         "fast_price",
-        "visting_time",
+        "visiting_time",
         "deadline",
         "how_long",
-        "customer_number",
+        "customers_number",
         "why_not",
         "favorite_neighbor",
         "tr_code"

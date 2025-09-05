@@ -32,7 +32,8 @@ class SellingAnswersForm1Model extends Model
         "ejare",
         "rahn_kamel",
         "tr_code",
-        "type"
+        "type",
+        "status"
     ];
 
     public function selling_form2()

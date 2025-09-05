@@ -28,6 +28,7 @@ return new class extends Migration
             $table->string("rahn")->nullable();
             $table->string("ejare")->nullable();
             $table->string("rahn_kamel")->nullable();
+            $table->string("type")->default("selling");
 
             //make primary key
             $table->string("tr_code")->unique();

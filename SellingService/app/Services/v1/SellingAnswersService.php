@@ -71,16 +71,17 @@ use Illuminate\Support\Facades\DB;
                             "selling_form2",
                             "selling_form3",
                             "selling_workflow",
-                            "selling_access" => function($query){
-                                $query->where("op_type", "!=", "delete");
-                            },
+                            "selling_access",
                             "selling_events",
                             "selling_pics",
                             "selling_docs"
-                        ])->orderBy("id", "desc")->paginate($perpgage);
+                        ])
+                        ->where("status", "1")
+                        ->orderBy("id", "desc")
+                        ->paginate($perpgage);
 
                         return array([
-                            "data" => $data,
+                            "msg" => $data,
                             "statuscode" => 200
                         ]);
                     }
@@ -88,19 +89,24 @@ use Illuminate\Support\Facades\DB;
                     {
                         DB::rollBack();
                         return array([
-                            "err" => $e->getMessage() . " at line " . $e->getMessage(),
+                            "msg" => $e->getMessage() . " at line " . $e->getMessage(),
                             "statuscode" => 500
                         ]);
                     }
             }
 
-        public function deleteAnswers(array $info)
+        public function deleteAnswers(string $tr_code, array $info)
             {
                 // answers file must not be deleted, only create a row in selling_access_logs table
                 // with op_type of delete and then won't be shown
                 try
                     {
-                        $deleted = SellingAccessLogsModel::create($info);
+                        $deleted = SellingAnswersForm1Model::where("tr_code", $tr_code)->update([
+                            "status" => "-1"
+                        ]);
+
+                        SellingAccessLogsModel::create($info);
+
                         if(!$deleted)
                             {
                                 return array([
@@ -117,7 +123,7 @@ use Illuminate\Support\Facades\DB;
                 catch(\Exception $e)
                     {
                         return array([
-                            "err" => $e->getMessage() . " at line " . $e->getLine(),
+                            "msg" => $e->getMessage() . " at line " . $e->getLine(),
                             "statuscode" => 500
                         ]);
                     }
@@ -141,21 +147,71 @@ use Illuminate\Support\Facades\DB;
                             {
                                 case "1":
                                     DB::beginTransaction();
+                                    SellingAccessLogsModel::create($newAnswers);
+
+                                    unset($newAnswers['form_no']);
+                                    unset($newAnswers['username']);
+                                    unset($newAnswers['ip_address']);
+                                    unset($newAnswers['user_agent']);
+                                    unset($newAnswers['op_type']);
+                                    unset($newAnswers['date']);
+                                    unset($newAnswers['time']);
                                     SellingAnswersForm1Model::where("tr_code", $tr_code)
                                         ->update($newAnswers);
-                                    SellingAccessLogsModel::create($newAnswers);
                                     DB::commit();
                                     return array([
                                         "msg" => "updated form1",
                                         "statuscode" => 200
                                     ]);
+                                case "2":
+                                    DB::beginTransaction();
+                                    SellingAccessLogsModel::create($newAnswers);
+
+                                    unset($newAnswers['form_no']);
+                                    unset($newAnswers['username']);
+                                    unset($newAnswers['ip_address']);
+                                    unset($newAnswers['user_agent']);
+                                    unset($newAnswers['op_type']);
+                                    unset($newAnswers['date']);
+                                    unset($newAnswers['time']);
+                                    SellingAnswersForm2Model::where("tr_code", $tr_code)
+                                        ->update($newAnswers);
+                                    DB::commit();
+                                    return array([
+                                        "msg" => "updated form2",
+                                        "statuscode" => 200
+                                    ]);
+
+                                case "3":
+                                    DB::beginTransaction();
+                                    SellingAccessLogsModel::create($newAnswers);
+
+                                    unset($newAnswers['form_no']);
+                                    unset($newAnswers['username']);
+                                    unset($newAnswers['ip_address']);
+                                    unset($newAnswers['user_agent']);
+                                    unset($newAnswers['op_type']);
+                                    unset($newAnswers['date']);
+                                    unset($newAnswers['time']);
+                                    SellingAnswersForm3Model::where("tr_code", $tr_code)
+                                        ->update($newAnswers);
+                                    DB::commit();
+                                    return array([
+                                        "msg" => "updated form3",
+                                        "statuscode" => 200
+                                    ]);
+                                default:
+                                    return array([
+                                        "msg" => "form_no out of range",
+                                        "statuscode" => 400
+                                    ], 400);
                             }
                     }
                 catch(\Exception $e)
                     {
                         DB::rollBack();
                         return array([
-                            "err" => $e->getMessage() . " at line " . $e->getLine(),
+                            "msg" => $e->getMessage() . " at line " . $e->getLine(),
                             "statuscode" => 500
                         ]);
                     }
@@ -180,7 +236,7 @@ use Illuminate\Support\Facades\DB;
                     {
                         DB::rollBack();
                         return array([
-                            "err" => $e->getMessage() . " at line " . $e->getLine(),
+                            "msg" => $e->getMessage() . " at line " . $e->getLine(),
                             "statuscode" => 500
                         ]);
                     }
@@ -196,7 +252,7 @@ use Illuminate\Support\Facades\DB;
                 catch(\Exception $e)
                     {
                         return array([
-                            "err" => $e->getMessage() . " at line " . $e->getLine(),
+                            "msg" => $e->getMessage() . " at line " . $e->getLine(),
                             "statuscode" => 500
                         ]);
                     }
@@ -224,7 +280,7 @@ use Illuminate\Support\Facades\DB;
                 catch(\Exception $e)
                     {
                         return response()->json([
-                            "err" => $e->getMessage() . " at line " . $e->getMessage(),
+                            "msg" => $e->getMessage() . " at line " . $e->getMessage(),
                             "statuscode" => 500
                         ]);
                     }
@@ -234,7 +290,7 @@ use Illuminate\Support\Facades\DB;
             {
                 try
                     {
-                        $inserted = SellingEventsModel::created($info);
+                        $inserted = SellingEventsModel::create($info);
                         if(!$inserted)
                             {
                                 return array([
@@ -251,7 +307,7 @@ use Illuminate\Support\Facades\DB;
                 catch(\Exception $e)
                     {
                         return array([
-                            "err" => $e->getMessage() . " at line " . $e->getLine(),
+                            "msg" => $e->getMessage() . " at line " . $e->getLine(),
                             "statuscode" => 500
                         ]);
                     }
@@ -262,7 +318,7 @@ use Illuminate\Support\Facades\DB;
                 {
                     $deleted = SellingEventsModel::where("id", $id)->delete();
 
-                    if(!$deleted)
+                    if($deleted == 0)
                         {
                             return array([
                                 "msg" => "not deleted",
@@ -271,13 +327,13 @@ use Illuminate\Support\Facades\DB;
                         }
                     return array([
                         "msg" => "deleted",
-                        "statsucode" => 200
+                        "statuscode" => 200
                     ]);
                 }
             catch(\Exception $e)
                 {
                     return array([
-                        "err" => $e->getMessage() . " at line " . $e->getLine(),
+                        "msg" => $e->getMessage() . " at line " . $e->getLine(),
                         "statuscode" => 500
                     ]);
                 }
@@ -301,7 +357,7 @@ use Illuminate\Support\Facades\DB;
                 {
                     DB::rollBack();
                     return array([
-                        "err" => $e->getMessage() . " at line " . $e->getLine(),
+                        "msg" => $e->getMessage() . " at line " . $e->getLine(),
                         "statuscode" => 500
                     ]);
                 }
@@ -324,7 +380,7 @@ use Illuminate\Support\Facades\DB;
                 {
                     DB::rollBack();
                     return array([
-                        "err" => $e->getMessage() . " at line " . $e->getLine(),
+                        "msg" => $e->getMessage() . " at line " . $e->getLine(),
                         "statuscode" => 500
                     ]);
                 }

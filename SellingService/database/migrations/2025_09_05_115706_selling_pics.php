@@ -21,6 +21,8 @@ return new class extends Migration
                 ->on("selling_answers_form_1")
                 ->onDelete("no action")
                 ->onUpdate("cascade");
+
+            $table->timestamps();
         });
     }
 

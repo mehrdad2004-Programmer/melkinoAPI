@@ -15,6 +15,7 @@ class SellingAccessLogsModel extends Model
         "username",
         "ip_address",
         "user_agent",
+        "op_type",
         "date",
         "time"
     ];
