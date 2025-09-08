@@ -21,7 +21,7 @@ Route::prefix("v1")->group(function(){
     Route::prefix("provinces")->group(function(){
         Route::get("/getProvinces", [ProvinceDetailsController::class, "getProvinceDetails"]);
         Route::post("/newProvinces", [ProvinceDetailsController::class, "newProvinceDetails"]);
-        Route::patch("/updateProvince", [ProvinceDetailsController::class, "updateRegionDetails"]);
+        Route::patch("/updateRegions", [ProvinceDetailsController::class, "updateRegionDetails"]);
         Route::delete("/deleteProvinces", [ProvinceDetailsController::class, "deleteProvinces"]);
         Route::delete("/-", [ProvinceDetailsController::class, "deleteCities"]);
     });
@@ -41,3 +41,6 @@ Route::prefix("v1")->group(function(){
         Route::post("sellingPics", [SellingAnswersController::class, "sellingPicsUpload"]);
     });
 });
+
+
+Route::get("test", [SellingAnswersController::class, "test"]);

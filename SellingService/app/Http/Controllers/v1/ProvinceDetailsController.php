@@ -90,7 +90,7 @@ class ProvinceDetailsController extends Controller
         {
             try
                 {
-                    //provinces must be an array of cities name
+                    //provinces must be an array of provinces name
                     foreach($request->provinces as $item){
                         $data = $this->province->deleteProvinces($item);
 

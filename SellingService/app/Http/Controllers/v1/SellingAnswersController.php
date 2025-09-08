@@ -5,7 +5,8 @@ namespace App\Http\Controllers\v1;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Services\v1\SellingAnswersService;
-use Illuminate\Support\Facades\Redis;
+
+require_once __DIR__ . "/../../../jdf/jdf.php";
 
 class SellingAnswersController extends Controller
 {
@@ -16,12 +17,13 @@ class SellingAnswersController extends Controller
             $this->answers = new SellingAnswersService();
         }
 
+
     public function insertSellingAnswers(Request $request)
         {
             try
                 {
-                    $date = "0000"; //change
-                    $time = "0000"; //change
+                    $date = jdate("Y/m/d"); //change
+                    $time = jdate("H:i:s"); //change
 
                     $all = $request->all();
                     $all['date'] = $date;
@@ -29,11 +31,25 @@ class SellingAnswersController extends Controller
                     $all['ip_address'] = $request->ip();
                     $all['user_agent'] = $request->userAgent();
                     $all['op_type'] = "insert";
+                    if($request->form_no == "1")
+                        {
+                            //only in first form we must generate code , in others, tr_code must be passed
+                            $all['tr_code'] = $this->answers->generate_trcode();
+                        }
 
                     $result = $this->answers->insertAnswers(
                         form_no:$request->form_no,
                         answers:$all
                     );
+                    
+                    if($request->form_no == "1")
+                        {
+                            return response()->json([
+                                "msg" => $result[0]['msg'],
+                                "tr_code" => $all['tr_code'],
+                                "statuscode" => $result[0]['statuscode']
+                            ], $result[0]['statuscode']);    
+                        }
 
                     return response()->json([
                         "msg" => $result[0]['msg'],
@@ -73,8 +89,8 @@ class SellingAnswersController extends Controller
         {
             try
                 {
-                    $date = "0000"; //change
-                    $time = "0000"; //change
+                    $date = jdate("Y/m/d"); //change
+                    $time = jdate("H:i:S"); //change
 
                     $all = $request->all();
                     $all['date'] = $date;
@@ -107,8 +123,8 @@ class SellingAnswersController extends Controller
         {
             try
                 {
-                    $date = "0000"; //change
-                    $time = "0000"; //change
+                    $date = jdate("Y/m/d"); //change
+                    $time = jdate("H:i:s"); //change
 
                     $all = $request->all();
                     $all['date'] = $date;
@@ -141,8 +157,8 @@ class SellingAnswersController extends Controller
         {
             try
                 {
-                    $date = "0000"; //change
-                    $time = "0000"; //change
+                    $date = jdate("Y/m/d"); //change
+                    $time = jdate("H:i:s"); //change
 
                     $all = $request->all();
                     $all['date'] = $date;
@@ -170,8 +186,8 @@ class SellingAnswersController extends Controller
         {
             try
                 {
-                    $date = "0000"; //change
-                    $time = "0000"; //change
+                    $date = jdate("Y/m/d"); //change
+                    $time = jdate("H:i:s"); //change
 
                     $all = $request->all();
 
@@ -197,8 +213,8 @@ class SellingAnswersController extends Controller
         {
             try
                 {
-                    $date = "0000"; //change
-                    $time = "0000"; //change
+                    $date = jdate('Y/m/d'); //change
+                    $time = jdate("H:i:s"); //change
 
                     $all = $request->all();
                     $all['date'] = $date;
@@ -227,8 +243,8 @@ class SellingAnswersController extends Controller
         {
             try
                 {
-                    $date = "0000"; //change
-                    $time = "0000"; //change
+                    $date = jdate("Y/m/d"); //change
+                    $time = jdate("H:i:s"); //change
 
                     $all = $request->all();
 
@@ -254,8 +270,8 @@ class SellingAnswersController extends Controller
         {
             try
                 {
-                    $date = "0000"; //change
-                    $time = "0000"; // change
+                    $date = jdate('Y/m/d'); //change
+                    $time = jdate('H:i:s'); // change
                     $all = $request->all();
                     $all['date'] = $date;
                     $all['time'] = $time;
@@ -301,71 +317,79 @@ class SellingAnswersController extends Controller
 
 
 
-    public function sellingPicsUpload(Request $request)
-    {
-        try {
-            // Check if files exist
-            if (!$request->hasFile('pics')) {
-                return response()->json([
-                    "msg" => "file not found to upload",
-                    "statuscode" => 400
-                ], 400);
-            }
-
-            $uploadedFiles = [];
-            $errors = [];
-
-            // Loop through each file
-            foreach ($request->file('pics') as $pic) {
-                // Generate unique filename to avoid overwrites
-                $filename = uniqid() . '_' . $pic->getClientOriginalName();
-
-                // Store the file
-                $uploaded = $pic->storeAs(
-                    "sellingPics/" . $request->tr_code,
-                    $filename,
-                    "public"
-                );
-
-                if (!$uploaded) {
-                    $errors[] = $pic->getClientOriginalName() . " failed to upload";
-                    continue; // Continue with other files
+        public function sellingPicsUpload(Request $request)
+        {
+            try {
+                // First, check if the request has files with key 'pics'
+                if (!$request->hasFile('pics')) {
+                    return response()->json([
+                        "msg" => "file not found to upload",
+                        "statuscode" => 400
+                    ], 400);
                 }
-
-                $uploadedFiles[] = $uploaded;
-
-                // Save to database (you might want to do this after all files are uploaded)
-                $result = $this->answers->sellingPicsAnswer([
-                    'tr_code' => $request->tr_code,
-                    'picture' => $filename,
-                    // add other necessary fields
-                ]);
-
-                if ($result[0]['statuscode'] != 201) {
-                    $errors[] = $pic->getClientOriginalName() . " - database insert failed";
+        
+                $uploadedFiles = [];
+                $errors = [];
+        
+                // Loop through each file (handles multiple files sent as pics[])
+                foreach ($request->file('pics') as $pic) {
+                    // Generate unique filename to avoid overwrites
+                    $filename = uniqid() . '_' . $pic->getClientOriginalName();
+        
+                    // Store the file in the 'public' disk, under sellingPics/{tr_code}
+                    $uploaded = $pic->storeAs(
+                        "sellingPics/" . $request->tr_code,
+                        $filename,
+                        "public"
+                    );
+                    
+        
+                    if (!$uploaded) {
+                        $errors[] = $pic->getClientOriginalName() . " failed to upload";
+                        continue; // Continue with other files
+                    }
+        
+                    $uploadedFiles[] = $uploaded;
+        
+                    // Save to database (do this after upload)
+                    $result = $this->answers->sellingPicsAnswer([
+                        'picture' => $filename,
+                        "tr_code" => $request->tr_code,
+                        
+                        // add other necessary fields here
+                    ]);
+                    
+                    response()->json([
+                        "answer" => $result    
+                    ]);
+        
+                    if (!isset($result[0]['statuscode']) || $result[0]['statuscode'] != 201) {
+                        $errors[] = $pic->getClientOriginalName() . " - database insert failed" . " " . $result[0]['msg'];
+                    }
                 }
-            }
-
-            // Check if any files were uploaded successfully
-            if (empty($uploadedFiles)) {
+        
+                // If no files uploaded successfully, return error with details
+                if (empty($uploadedFiles)) {
+                    return response()->json([
+                        "msg" => "No files were uploaded",
+                        "errors" => $errors,
+                        "statuscode" => 400
+                    ], 400);
+                }
+        
+                // Success response
                 return response()->json([
-                    "msg" => "No files were uploaded",
-                    "errors" => $errors,
-                    "statuscode" => 400
-                ], 400);
+                    "msg" => count($uploadedFiles) . " file(s) uploaded successfully",
+                    "errors" => $errors, // Send errors if any, but still success overall
+                    "statuscode" => 201
+                ], 201);
+        
+            } catch (\Exception $e) {
+                return response()->json([
+                    "msg" => "in controller, " . $e->getMessage() . " at line " . $e->getLine(),
+                    "statuscode" => 500
+                ], 500);
             }
-
-            // Return success response
-            return response()->json([
-                "msg" => count($uploadedFiles) . " file(s) uploaded successfully",
-                "statuscode" => 201
-            ], 201);
-
-        } catch (\Exception $e) {
-            return response()->json([
-                "msg" => "in controller, " . $e->getMessage() . " at line " . $e->getLine(),
-                "statuscode" => 500
-            ], 500);
         }
-    }
+
 }

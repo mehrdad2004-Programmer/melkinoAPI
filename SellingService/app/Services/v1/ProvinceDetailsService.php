@@ -61,19 +61,11 @@ use Exception;
                         }
                 }
 
-            public function deleteCities(string $city)
+            public function deleteCities(int $id)
                 {
                     try
                         {
-                            $city = CoreProvinceDetailsModel::where("city", $city);
-
-                            if(!$city->first())
-                                {
-                                    return array([
-                                        "msg" => "not found",
-                                        "statuscode" => 404
-                                    ]);
-                                }
+                            $city = CoreProvinceDetailsModel::findOrFail($id);
 
                             $city->delete();
 

@@ -1,0 +1,7 @@
+[06-Sep-2025 21:01:52 Asia/Tehran] PHP Fatal error:  Uncaught RuntimeException: Composer detected issues in your platform: Your Composer dependencies require a PHP version ">= 8.2.0". You are running 8.1.32. in /home/oictir/public_html/devops/melkinoAPI/SellingService/vendor/composer/platform_check.php:22
+Stack trace:
+#0 /home/oictir/public_html/devops/melkinoAPI/SellingService/vendor/composer/autoload_real.php(25): require()
+#1 /home/oictir/public_html/devops/melkinoAPI/SellingService/vendor/autoload.php(22): ComposerAutoloaderInitd3c16cb86c42230c6c023d9a5d9bcf42::getLoader()
+#2 /home/oictir/public_html/devops/melkinoAPI/SellingService/index.php(14): require('/home/oictir/pu...')
+#3 {main}
+  thrown in /home/oictir/public_html/devops/melkinoAPI/SellingService/vendor/composer/platform_check.php on line 22

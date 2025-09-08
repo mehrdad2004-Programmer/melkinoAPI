@@ -1,0 +1,12 @@
+[06-Sep-2025 21:27:39 Asia/Tehran] PHP Warning:  require(/home/oictir/public_html/devops/melkinoAPI/ESB/vendor/autoload.php): Failed to open stream: No such file or directory in /home/oictir/public_html/devops/melkinoAPI/ESB/index.php on line 14
+[06-Sep-2025 21:27:39 Asia/Tehran] PHP Warning:  require(/home/oictir/public_html/devops/melkinoAPI/ESB/vendor/autoload.php): Failed to open stream: No such file or directory in /home/oictir/public_html/devops/melkinoAPI/ESB/index.php on line 14
+[06-Sep-2025 21:27:39 Asia/Tehran] PHP Fatal error:  Uncaught Error: Failed opening required '/home/oictir/public_html/devops/melkinoAPI/ESB/vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/oictir/public_html/devops/melkinoAPI/ESB/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/oictir/public_html/devops/melkinoAPI/ESB/index.php on line 14
+[06-Sep-2025 21:28:39 Asia/Tehran] PHP Warning:  require(/home/oictir/public_html/devops/melkinoAPI/ESB/vendor/autoload.php): Failed to open stream: No such file or directory in /home/oictir/public_html/devops/melkinoAPI/ESB/index.php on line 14
+[06-Sep-2025 21:28:39 Asia/Tehran] PHP Warning:  require(/home/oictir/public_html/devops/melkinoAPI/ESB/vendor/autoload.php): Failed to open stream: No such file or directory in /home/oictir/public_html/devops/melkinoAPI/ESB/index.php on line 14
+[06-Sep-2025 21:28:39 Asia/Tehran] PHP Fatal error:  Uncaught Error: Failed opening required '/home/oictir/public_html/devops/melkinoAPI/ESB/vendor/autoload.php' (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/oictir/public_html/devops/melkinoAPI/ESB/index.php:14
+Stack trace:
+#0 {main}
+  thrown in /home/oictir/public_html/devops/melkinoAPI/ESB/index.php on line 14

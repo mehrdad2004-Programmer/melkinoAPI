@@ -33,7 +33,9 @@ class SellingAnswersForm1Model extends Model
         "rahn_kamel",
         "tr_code",
         "type",
-        "status"
+        "status",
+        "title",
+        "view_permission"
     ];
 
     public function selling_form2()

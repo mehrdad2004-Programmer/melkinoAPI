@@ -14,6 +14,24 @@ use Illuminate\Support\Facades\DB;
 
     class SellingAnswersService{
 
+        public function generate_trcode()
+            {
+                try
+                    {
+                        $last = SellingAnswersForm1Model::orderBy("id", "desc")->first();
+
+                        $code = $last ? "SELLING-" . (string) 1000 + $last->id : "SELLING-" . (string)1000;
+                        return $code;
+                    }
+                catch(\Exception $e)
+                    {
+                        return array([
+                            "msg" => $e->getMessage() . " at line " . $e->getLine(),
+                            "statuscode" => 500
+                        ]);
+                    }
+            }
+
         public function insertAnswers(string $form_no, array $answers)
             {
                 try
@@ -367,10 +385,8 @@ use Illuminate\Support\Facades\DB;
         {
             try
                 {
-                    DB::beginTransaction();
-                    SellingPics::create($info);
-                    DB::commit();
-
+                    $inserted = SellingPics::create($info);
+                    
                     return array([
                         "msg" => "inserted",
                         "statuscode" => 201
@@ -378,7 +394,6 @@ use Illuminate\Support\Facades\DB;
                 }
             catch(\Exception $e)
                 {
-                    DB::rollBack();
                     return array([
                         "msg" => $e->getMessage() . " at line " . $e->getLine(),
                         "statuscode" => 500

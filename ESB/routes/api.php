@@ -7,6 +7,8 @@ use App\Models\v1\CoreESBRoutesModel;
 
 $routeData = CoreESBRoutesModel::where("status", "active")->get();
 
+// dd($routeData);
+
 foreach($routeData as $item)
     {
         Route::prefix($item['service'])->group(function() use ($item){
@@ -17,3 +19,8 @@ foreach($routeData as $item)
             });
         });
     }
+
+
+Route::get("test", function(){
+    dd("hello");
+});
